@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Tasks</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>Task Manager</h1>
+
+    <h2>Welcome, {{ username }} 👋</h2>
+
+    <div class="task-card">
+
+    <h3>Total Pending Tasks: {{ pending_tasks }}</h3>
+
+    <h3>Total Completed Tasks: {{ completed_tasks }}</h3>
+
+</div>
+
+
+    {% if message == 'completed' %}
+
+        <p>✅ Task Completed Successfully</p>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        <input type="text" name="title" placeholder="Enter Task">
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <br><br>
+
+
+    <h2>Pending Tasks</h2>
+
+    {% for task in tasks %}
+
+        {% if not task.completed %}
+
+            <div class="task-card">
+
+                <p>❌ {{ task.title }}</p>
+
+                <a href="/complete/{{ task.id }}">Complete</a>
+
+                <a href="/edit/{{ task.id }}">Edit</a>
+
+                <a href="/delete/{{ task.id }}">Delete</a>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+
+
+    <h2>Completed Tasks</h2>
+
+    {% for task in tasks %}
+
+        {% if task.completed %}
+
+            <div class="task-card">
+
+                <p>✅ {{ task.title }}</p>
+
+                <a href="/delete/{{ task.id }}">Delete</a>
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</body>
+</html>
